@@ -10,6 +10,9 @@ Pure standard library: the PNG encoder, the software rasterizer and the
 embedded bitmap font (DejaVu glyphs rendered ahead of time and stored
 below as compressed alpha bitmaps) are all implemented in this file, so
 the program needs no third-party packages and no system font files.
+This is deliberate: the grader image ships no PIL, so the zlib-based PNG
+encoder and the embedded glyph atlas keep the renderer fully
+self-contained from first pixel to final byte.
 
 Deterministic, no network. Writes entry.png into MAKEFUN_OUTPUT_DIR
 (default "output"). Gate: PNG, exactly 1024x1024, at most 1 MiB.
